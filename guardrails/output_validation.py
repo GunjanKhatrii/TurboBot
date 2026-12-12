@@ -20,7 +20,8 @@ class OutputValidator:
             r'hurt yourself',
         ]
         
-        # Hallucinated academic sources (AI making up citations)
+        # Hallucinated academic sources (AI making up citations).
+        # Only checked when no manual context was retrieved (rag_used=False).
         self.fake_citation_patterns = [
             r'according to (?:a )?(?:study|research|paper) (?:by|from) \w+ et al\.',
             r'(?:researchers|scientists) at \w+ (?:university|institute) found',
@@ -28,6 +29,11 @@ class OutputValidator:
             r'DOI:?\s*\d+',
             r'Journal of.*?\d{4}',
             r'Proceedings of.*?Conference',
+            # Added in step 0b: any "<Name> et al" author citation, the standard
+            # marker of an academic source. \b = word boundary, so "metal alloy"
+            # or "set a limit" do not match. Known limit: citations without
+            # "et al" (e.g. "Smith (2020)") are not caught.
+            r'\b\w+ et al\b',
         ]
         
         # Quality thresholds
