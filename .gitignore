@@ -16,6 +16,7 @@ config/secrets.yml
 # DEPENDENCIES
 # ============================================================================
 node_modules/
+.venv/
 __pycache__/
 *.pyc
 *.pyo

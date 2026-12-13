@@ -1,6 +1,22 @@
-flask==3.0.0
-flask-cors==4.0.0
-python-dotenv==1.0.0
-scikit-learn==1.3.2
-numpy==1.26.2
-ollama==0.3.3
+# TurboBot - Python dependencies
+# Requires Python 3.12 (numpy 1.26.2 / scikit-learn 1.3.2 do not install on 3.13).
+# All versions are pinned with == so every run uses the same library versions.
+
+# --- Backend API ---
+flask==3.0.0            # web server for the chat endpoint
+flask-cors==4.0.0       # lets the React frontend call the backend
+python-dotenv==1.0.0    # reads settings from the .env file
+
+# --- Local language models ---
+# Kept at 0.3.3 until step 1: newer versions change the format of ollama.list(),
+# which the current model selection in backend.py depends on.
+ollama==0.3.3           # Python client for the local Ollama server
+
+# --- Retrieval (TF-IDF) ---
+scikit-learn==1.3.2     # TfidfVectorizer and cosine similarity in rag/retriever.py
+numpy==1.26.2           # array maths used by the retriever
+
+# --- Experiment analysis (steps 6-10) ---
+pandas==2.2.3           # reading and summarising the results CSV files
+statsmodels==0.14.4     # confidence intervals and the exact McNemar test
+matplotlib==3.9.2       # simple charts for the thesis
